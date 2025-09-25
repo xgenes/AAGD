@@ -1,0 +1,30 @@
+{
+  "mf": {
+    "add": "media/qna_images/mf_add.png",
+    "delete": "media/qna_images/mf_delete.png",
+    "edit": "media/qna_images/mf_edit.png",
+    "list": "media/qna_images/mf_list.png",
+    "view": "media/qna_images/mf_view.png"
+  },
+  "fi": {
+    "add": "media/qna_images/fi_add.png",
+    "delete": "media/qna_images/fi_delete.png",
+    "edit": "media/qna_images/fi_edit.png",
+    "list": "media/qna_images/fi_list.png",
+    "view": "media/qna_images/fi_view.png"
+  },
+  "re": {
+    "add": "media/qna_images/re_add.png",
+    "delete": "media/qna_images/re_delete.png",
+    "edit": "media/qna_images/re_edit.png",
+    "list": "media/qna_images/re_list.png",
+    "view": "media/qna_images/re_view.png"
+  },
+  "de": {
+    "add": "media/qna_images/de_add.png",
+    "delete": "media/qna_images/de_delete.png",
+    "edit": "media/qna_images/de_edit.png",
+    "list": "media/qna_images/de_list.png",
+    "view": "media/qna_images/de_view.png"
+  }
+}

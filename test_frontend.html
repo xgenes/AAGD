@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <input type="text" id="question" placeholder="Enter your question" style="width: 300px; padding: 10px;">
+    <button onclick="askQuestion()">Ask Question</button>
+    <div id="response" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        async function askQuestion() {
+            const question = document.getElementById('question').value;
+            const responseDiv = document.getElementById('response');
+            
+            if (!question) {
+                responseDiv.innerHTML = 'Please enter a question';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/ask/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        session_id: 'test_session'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    responseDiv.innerHTML = `
+                        <h3>Answer:</h3>
+                        <p>${data.answer}</p>
+                        <p><strong>Session ID:</strong> ${data.session_id}</p>
+                        ${data.image_path ? `<p><strong>Image:</strong> ${data.image_path}</p>` : ''}
+                    `;
+                } else {
+                    responseDiv.innerHTML = `
+                        <h3>Error (${response.status}):</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                responseDiv.innerHTML = `<h3>Network Error:</h3><p>${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Vantage QnA Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .admin-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        .status-message {
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to QnA
+    </a>
+    
+    <div class="container">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1><i class="fas fa-cog"></i> Asset Vantage QnA Admin Panel</h1>
+                <p class="mb-0">Manage PDFs and Screenshots for the QnA System</p>
+            </div>
+            
+            <div class="admin-content">
+                <div class="row">
+                    <!-- PDF Management -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-file-pdf"></i> PDF Document Management
+                            </div>
+                            <div class="card-body">
+                                <form id="pdfForm">
+                                    <div class="mb-3">
+                                        <label for="pdfTitle" class="form-label">Document Title</label>
+                                        <input type="text" class="form-control" id="pdfTitle" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pdfFile" class="form-label">PDF File</label>
+                                        <input type="file" class="form-control" id="pdfFile" accept=".pdf" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-upload"></i> Upload PDF
+                                    </button>
+                                </form>
+                                
+                                <div id="pdfStatus"></div>
+                                
+                                <hr>
+                                <h6>Uploaded PDFs:</h6>
+                                <div id="pdfList"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Management -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-image"></i> Screenshot Management
+                            </div>
+                            <div class="card-body">
+                                <form id="imageForm">
+                                    <div class="mb-3">
+                                        <label for="imageName" class="form-label">Image Name (e.g., mf_add, fi_add)</label>
+                                        <input type="text" class="form-control" id="imageName" required>
+                                        <small class="form-text text-muted">Use descriptive names like: mf_add, mf_delete, fi_add, etc.</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="imageDescription" class="form-label">Description</label>
+                                        <input type="text" class="form-control" id="imageDescription" required>
+                                        <small class="form-text text-muted">e.g., "Mutual Fund Add Screen"</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="imageFile" class="form-label">Screenshot Image</label>
+                                        <input type="file" class="form-control" id="imageFile" accept="image/*" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-upload"></i> Upload Screenshot
+                                    </button>
+                                </form>
+                                
+                                <div id="imageStatus"></div>
+                                
+                                <hr>
+                                <h6>Uploaded Screenshots:</h6>
+                                <div id="imageList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPDFs();
+            loadImages();
+        });
+        
+        // PDF Form Handler
+        document.getElementById('pdfForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('title', document.getElementById('pdfTitle').value);
+            formData.append('file', document.getElementById('pdfFile').files[0]);
+            
+            try {
+                const response = await fetch('/api/pdfs/', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('pdfStatus', 'PDF uploaded successfully!', 'success');
+                    document.getElementById('pdfForm').reset();
+                    loadPDFs();
+                } else {
+                    showStatus('pdfStatus', 'Error uploading PDF: ' + JSON.stringify(data), 'error');
+                }
+            } catch (error) {
+                showStatus('pdfStatus', 'Error uploading PDF: ' + error.message, 'error');
+            }
+        });
+        
+        // Image Form Handler
+        document.getElementById('imageForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('name', document.getElementById('imageName').value);
+            formData.append('description', document.getElementById('imageDescription').value);
+            formData.append('image', document.getElementById('imageFile').files[0]);
+            
+            try {
+                const response = await fetch('/api/images/', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('imageStatus', 'Screenshot uploaded successfully!', 'success');
+                    document.getElementById('imageForm').reset();
+                    loadImages();
+                } else {
+                    showStatus('imageStatus', 'Error uploading screenshot: ' + JSON.stringify(data), 'error');
+                }
+            } catch (error) {
+                showStatus('imageStatus', 'Error uploading screenshot: ' + error.message, 'error');
+            }
+        });
+        
+        async function loadPDFs() {
+            try {
+                const response = await fetch('/api/pdfs/');
+                const pdfs = await response.json();
+                
+                const pdfList = document.getElementById('pdfList');
+                pdfList.innerHTML = '';
+                
+                pdfs.forEach(pdf => {
+                    const pdfDiv = document.createElement('div');
+                    pdfDiv.className = 'card mb-2';
+                    pdfDiv.innerHTML = `
+                        <div class="card-body p-2">
+                            <h6 class="card-title mb-1">${pdf.title}</h6>
+                            <small class="text-muted">Uploaded: ${new Date(pdf.uploaded_at).toLocaleDateString()}</small>
+                        </div>
+                    `;
+                    pdfList.appendChild(pdfDiv);
+                });
+            } catch (error) {
+                console.error('Error loading PDFs:', error);
+            }
+        }
+        
+        async function loadImages() {
+            try {
+                const response = await fetch('/api/images/');
+                const images = await response.json();
+                
+                const imageList = document.getElementById('imageList');
+                imageList.innerHTML = '';
+                
+                images.forEach(image => {
+                    const imageDiv = document.createElement('div');
+                    imageDiv.className = 'card mb-2';
+                    imageDiv.innerHTML = `
+                        <div class="card-body p-2">
+                            <div class="row">
+                                <div class="col-4">
+                                    <img src="${image.image_url}" class="image-preview" alt="${image.description}">
+                                </div>
+                                <div class="col-8">
+                                    <h6 class="card-title mb-1">${image.name}</h6>
+                                    <p class="card-text mb-1">${image.description}</p>
+                                    <small class="text-muted">Uploaded: ${new Date(image.uploaded_at).toLocaleDateString()}</small>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    imageList.appendChild(imageDiv);
+                });
+            } catch (error) {
+                console.error('Error loading images:', error);
+            }
+        }
+        
+        function showStatus(elementId, message, type) {
+            const statusDiv = document.getElementById(elementId);
+            statusDiv.innerHTML = `<div class="status-message status-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
